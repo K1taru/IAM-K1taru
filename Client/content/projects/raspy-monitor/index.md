@@ -13,7 +13,7 @@ contributions:
   - "Put the dashboard behind a login so I could check it remotely."
   - "Ran it behind a managed proxy and maintained it alongside my other services."
 skills: ["JavaScript", "Linux", "System monitoring", "Raspberry Pi", "Cloudflare", "Authentication"]
-repository: "https://github.com/K1taru/pi-monitor"
+repository: "https://github.com/K1taru/Raspy-Monitor"
 draft: false
 year: 2026
 evidence:
