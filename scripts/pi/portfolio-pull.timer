@@ -1,0 +1,10 @@
+[Unit]
+Description=Check for a verified Portfolio release every five minutes
+
+[Timer]
+OnStartupSec=5min
+OnUnitInactiveSec=5min
+Unit=portfolio-pull.service
+
+[Install]
+WantedBy=timers.target
