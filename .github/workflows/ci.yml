@@ -12,6 +12,9 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      SITE_URL: https://portfolio.k1taru.space
+      SITE_INDEXABLE: ${{ github.ref == 'refs/heads/main' && 'true' || 'false' }}
     defaults:
       run:
         working-directory: Client
@@ -26,8 +29,21 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run build
-        env:
-          SITE_URL: https://portfolio.k1taru.space
-          SITE_INDEXABLE: ${{ github.ref == 'refs/heads/main' && 'true' || 'false' }}
-      - run: node --test
+      - run: node --test Client/tests/*.test.mjs scripts/*.test.mjs
         working-directory: .
+      - run: python3 -m unittest discover -s scripts/pi -p 'test_*.py'
+        working-directory: .
+      - name: Prepare tested Pi release
+        if: &publish >-
+          github.repository == 'K1taru/Portfolio' && github.event_name == 'push' &&
+          github.ref == 'refs/heads/main' && github.actor == 'K1taru' &&
+          github.triggering_actor == 'K1taru' && github.run_attempt == '1'
+        working-directory: .
+        run: python3 scripts/pi/release.py "$RUNNER_TEMP/portfolio-release"
+      - name: Upload tested Pi release
+        if: *publish
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-${{ github.sha }}-attempt-1
+          path: ${{ runner.temp }}/portfolio-release/
+          if-no-files-found: error
