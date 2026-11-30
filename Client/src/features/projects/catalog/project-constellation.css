@@ -71,6 +71,7 @@
 .map-node-point::after { inset: -0.58rem; border-style: solid; opacity: 0; }
 .map-node[aria-pressed="true"] .map-node-point::after { opacity: 0.65; }
 .map-node[aria-pressed="true"] .map-node-title { text-decoration: underline; text-underline-offset: 0.25em; }
+.map-node[aria-pressed="true"] .map-node-point { transform: scale(1.35); }
 
 .map-node-title {
   position: absolute;
@@ -113,16 +114,25 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .map-node { transition: opacity 180ms ease; }
-  .map-connection { transition: opacity 180ms ease; }
-  .map-node-point { transition: transform 160ms var(--ease-out); }
-  .map-node-point::after { transition: opacity 150ms ease; }
-  .map-node[aria-pressed="true"] .map-node-point { transform: scale(1.2); }
+  .map-sweep { animation: constellation-scan 8s linear infinite; }
+  .map-connection { animation: constellation-flow 18s linear infinite; transition: opacity 240ms ease; }
+  .map-node:not(:disabled) .map-node-point::before { animation: constellation-orbit 12s linear infinite; }
+  .project-constellation .map-node { transition: opacity 240ms ease; }
+  .map-node-point { transition: transform 220ms var(--ease-out); }
+  .map-node-point::after { transition: opacity 220ms ease; }
   .map-node:active:not(:disabled) .map-node-point { transform: scale(0.9); }
-  .map-inspector-content { animation: constellation-detail-enter 180ms var(--ease-out); }
+  .map-inspector-content { animation: constellation-detail-enter 260ms var(--ease-out) both; }
+  @media (hover: hover) and (pointer: fine) {
+    .map-node:hover:not(:disabled, [aria-pressed="true"]) .map-node-point { transform: scale(1.2); }
+    .map-node:hover:not(:disabled) .map-node-point::after { opacity: 0.4; }
+  }
 }
 
+@keyframes constellation-scan { to { stroke-dashoffset: -0.65; } }
+@keyframes constellation-flow { to { stroke-dashoffset: -130; } }
+@keyframes constellation-orbit { to { transform: rotate(1turn); } }
+
 @keyframes constellation-detail-enter {
-  from { opacity: 0; transform: translateY(4px); }
+  from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
