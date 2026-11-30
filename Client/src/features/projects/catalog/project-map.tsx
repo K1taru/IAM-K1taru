@@ -74,16 +74,17 @@ export function ProjectMap({ projects }: { projects: CatalogProject[] }) {
 
   return (
     <>
-      <div className="catalog-toolbar">
-        <div className="catalog-filters" role="group" aria-label="Filter by project domain">
-          <button className="button" type="button" aria-pressed={selected === null} onClick={() => filterBy(null)}>All</button>
-          {available.map((id) => (
-            <button className="button" key={id} type="button" aria-pressed={selected === id} onClick={() => filterBy(id)}>{projectDomains[id]}</button>
-          ))}
+      <ProjectConstellation projects={projects} visible={visible} target={target} toolbar={(
+        <div className="catalog-toolbar">
+          <div className="catalog-filters" role="group" aria-label="Filter by project domain">
+            <button className="button" type="button" aria-pressed={selected === null} onClick={() => filterBy(null)}>All</button>
+            {available.map((id) => (
+              <button className="button" key={id} type="button" aria-pressed={selected === id} onClick={() => filterBy(id)}>{projectDomains[id]}</button>
+            ))}
+          </div>
+          <p className="catalog-count" role="status" aria-atomic="true">{visible.length} {visible.length === 1 ? 'project' : 'projects'}</p>
         </div>
-        <p className="catalog-count" role="status" aria-atomic="true">{visible.length} {visible.length === 1 ? 'project' : 'projects'}</p>
-      </div>
-      <ProjectConstellation projects={projects} visible={visible} target={target} />
+      )} />
       <CatalogRows projects={visible} target={target} />
     </>
   )

@@ -1,22 +1,28 @@
+.page-intro.projects-intro { padding-block: clamp(1.5rem, 3vw, 2.5rem) clamp(1.5rem, 3vw, 2rem); }
 .project-catalog { padding-block-end: var(--section-space); }
 
 .catalog-toolbar {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem 1.5rem;
-  margin-block-end: 1.25rem;
+  flex: 1 1 36rem;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
 }
 
-.catalog-filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.catalog-filters .button { padding-inline: 0.875rem; }
+.catalog-filters { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; }
+.catalog-filters .button { padding: 0.375rem 0.625rem; font-size: 0.9375rem; }
 .catalog-filters button[aria-pressed="true"] {
   border-color: var(--palette-accent);
   background: var(--palette-accent);
   color: var(--palette-on-accent);
 }
 .catalog-count { color: var(--palette-muted); font-size: 1.0625rem; }
+
+@media (max-width: 58rem) {
+  .catalog-toolbar { align-items: flex-start; }
+  .catalog-filters { justify-content: flex-start; }
+}
 
 
 .catalog-rows {

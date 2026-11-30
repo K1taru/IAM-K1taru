@@ -9,7 +9,7 @@ export function ProjectIndex({ projects }: { projects: Project[] }) {
 
   return (
     <>
-      <header className="page-intro">
+      <header className="page-intro projects-intro">
         <h1 className="page-title">Projects</h1>
         <p className="page-lede">Web and mobile apps, computer vision, and tools I use to run my own services.</p>
       </header>

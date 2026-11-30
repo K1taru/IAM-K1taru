@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { DirectionIcon } from '@/components/direction-icon'
 import type { CatalogProject } from '../project-content'
 import { projectDomains } from '../project-domains'
@@ -12,9 +12,10 @@ type Props = {
   projects: CatalogProject[]
   visible: CatalogProject[]
   target?: string
+  toolbar: ReactNode
 }
 
-export function ProjectConstellation({ projects, visible, target }: Props) {
+export function ProjectConstellation({ projects, visible, target, toolbar }: Props) {
   const [inspected, setInspected] = useState<string>()
   const selected = visible.find(({ slug }) => slug === (inspected ?? target)) ?? visible[0]
   const available = new Set(visible.map(({ slug }) => slug))
@@ -42,8 +43,11 @@ export function ProjectConstellation({ projects, visible, target }: Props) {
   return (
     <section id="project-map" className="project-constellation panel-frame" aria-labelledby="project-map-title">
       <header className="constellation-header">
-        <h2 id="project-map-title">Project map</h2>
-        <p>Choose a project to see my role and what I built.</p>
+        <div className="constellation-heading">
+          <h2 id="project-map-title">Project map</h2>
+          <p>Click a project to see my role and what I built.</p>
+        </div>
+        {toolbar}
       </header>
       <div className="constellation-stage">
         <div className="constellation-field">
@@ -76,10 +80,7 @@ export function ProjectConstellation({ projects, visible, target }: Props) {
               disabled={!available.has(project.slug)}
               aria-label={project.title}
               aria-pressed={selected?.slug === project.slug}
-              onFocus={() => setInspected(project.slug)}
-              onPointerEnter={(event) => {
-                if (event.pointerType === 'mouse' && available.has(project.slug)) setInspected(project.slug)
-              }}
+              aria-controls="project-map-details"
               onClick={() => setInspected(project.slug)}
             >
               <span className="map-node-point" aria-hidden="true" />
@@ -95,13 +96,17 @@ export function ProjectConstellation({ projects, visible, target }: Props) {
                 {visible.map(({ slug, title }) => <option key={slug} value={slug}>{title}</option>)}
               </select>
             </label>
-            <p className="panel-label">{projectDomains[selected.domain]}</p>
-            <h3 aria-live="polite">{selected.title}</h3>
-            <p className="map-inspector-role">{selected.role} · {selected.year}</p>
-            <p className="map-inspector-summary">{selected.summary}</p>
-            <footer className="panel-actions">
-              <Link href={projectPath(selected.slug)} className="text-link">Explore project <DirectionIcon /></Link>
-            </footer>
+            <div id="project-map-details" aria-live="polite" aria-atomic="true">
+              <div key={selected.slug} className="map-inspector-content">
+                <p className="panel-label">{projectDomains[selected.domain]}</p>
+                <h3>{selected.title}</h3>
+                <p className="map-inspector-role">{selected.role} · {selected.year}</p>
+                <p className="map-inspector-summary">{selected.summary}</p>
+                <footer className="panel-actions">
+                  <Link href={projectPath(selected.slug)} className="text-link">Explore project <DirectionIcon /></Link>
+                </footer>
+              </div>
+            </div>
           </div>
         )}
       </div>
