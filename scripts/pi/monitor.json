@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "workflow": "ci.yml",
+  "app_service": true,
+  "allow_pull": false,
+  "readiness": {"port": 3009, "path": "/"}
+}

@@ -1,0 +1,16 @@
+[Unit]
+Description=Portfolio static site
+
+[Service]
+Type=simple
+WorkingDirectory=%h/srv/source/Portfolio/.deploy/current
+EnvironmentFile=%h/srv/source/Portfolio/.deploy/config/app.env
+UnsetEnvironment=HOST
+ExecStart=%h/.nvm/versions/node/v26.13.1/bin/node scripts/serve.mjs
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=yes
+UMask=0077
+
+[Install]
+WantedBy=default.target

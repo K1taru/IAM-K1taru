@@ -9,3 +9,5 @@
 
 ARCHIVE/
 /docs/resume
+/.deploy/
+/scripts/pi/__pycache__/

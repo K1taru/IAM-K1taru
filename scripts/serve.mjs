@@ -93,7 +93,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   }
 
   server.listen(port, host, () => {
-    console.log(`IAM-K1taru is serving ${root} at http://${host}:${port}`)
+    console.log(`Portfolio is serving ${root} at http://${host}:${port}`)
   })
 
   server.on('error', (error) => {

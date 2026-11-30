@@ -16,12 +16,12 @@ async function poll() {
   const token = process.env.GITHUB_READ_TOKEN
   if (!token) throw new Error('Set the Pi GitHub read token (Actions: read).')
 
-  const url = 'https://api.github.com/repos/K1taru/IAM-K1taru/actions/workflows/ci.yml/runs?branch=main&event=push&per_page=1'
+  const url = 'https://api.github.com/repos/K1taru/Portfolio/actions/workflows/ci.yml/runs?branch=main&event=push&per_page=1'
   const response = await fetch(url, {
     headers: {
       Accept: 'application/vnd.github+json',
       Authorization: `Bearer ${token}`,
-      'User-Agent': 'iam-k1taru-pi-deploy',
+      'User-Agent': 'portfolio-pi-deploy',
     },
     signal: AbortSignal.timeout(20000),
   })
