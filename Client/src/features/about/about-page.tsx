@@ -3,7 +3,6 @@ import Link from 'next/link'
 import { about, leadership, milestones } from '@content/about'
 import { person, profile } from '@content/profile'
 import { capabilities } from '@content/skills'
-import { ContactLinks } from '@/components/contact-links'
 import { PageMotion } from '@/components/page-motion'
 import { SectionLayout } from '@/components/section-layout'
 import { SkillList } from '@/components/skill-list'
@@ -15,7 +14,6 @@ const sections = [
   { id: 'leadership', label: 'Leadership' },
   { id: 'tools', label: 'Skills' },
   { id: 'roadmap', label: 'Interests' },
-  { id: 'contact', label: 'Contact' },
 ]
 
 export function AboutPage() {
@@ -106,13 +104,6 @@ export function AboutPage() {
             </p>
           </section>
 
-          <section id="contact" className="panel-frame panel-pad grid gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-10" aria-labelledby="contact-title" data-reveal="">
-            <h2 id="contact-title" className="section-title">Contact</h2>
-            <div className="self-center">
-              <p className="mb-2 leading-relaxed text-muted">Message me on LinkedIn or browse my code on GitHub.</p>
-              <ContactLinks />
-            </div>
-          </section>
         </div>
       </SectionLayout>
     </PageMotion>

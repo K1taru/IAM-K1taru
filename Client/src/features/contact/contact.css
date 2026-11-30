@@ -1,0 +1,75 @@
+.contact-intro { max-width: 62rem; }
+.contact-intro .page-title { max-width: 14ch; }
+.contact-intro .page-lede { max-width: 56ch; }
+
+.contact-layout,
+.contact-channels { display: grid; gap: 1.25rem; }
+
+.contact-email {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.5rem;
+  padding: clamp(1.25rem, 3.5vw, 2.75rem);
+}
+
+.contact-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+  font-weight: 650;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.contact-email-action { display: grid; justify-items: start; gap: 1.25rem; }
+.contact-address { font-size: clamp(1.1rem, 2.2vw, 1.6rem); font-weight: 600; }
+.contact-email-action .button { padding-inline: 1.5rem; }
+
+.contact-location {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  padding-block-start: 1.5rem;
+  border-block-start: 1px solid var(--panel-edge);
+}
+.contact-location dd { margin-block-start: 0.25rem; }
+
+.contact-channel { display: block; }
+.contact-channel .contact-heading { font-size: clamp(1.5rem, 2.2vw, 1.8rem); }
+.contact-channel-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-block-start: 1.5rem;
+  color: var(--palette-accent);
+  font-weight: 600;
+}
+.contact-channel-line { width: 1.5rem; height: 1px; background: currentColor; transform-origin: left; }
+.contact-channel:is(:hover, :focus-visible) .contact-channel-action { text-decoration: underline; text-underline-offset: 0.24em; }
+
+.contact-brief {
+  display: grid;
+  gap: 1.25rem;
+  margin-block-start: var(--section-space);
+  padding-block: 2rem var(--section-space);
+  border-block-start: 1px solid var(--palette-divider);
+}
+.contact-brief-list { margin-block-start: 1rem; padding-inline-start: 1.25rem; list-style: disc; color: var(--palette-muted); }
+.contact-brief-list li + li { margin-block-start: 0.5rem; }
+.contact-brief-list li::marker { color: var(--palette-accent); }
+
+@media (min-width: 52rem) {
+  .contact-layout { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+  .contact-brief { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 2.5rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .contact-intro { animation-duration: 280ms; }
+  .contact-layout { animation: archive-hero-enter 280ms 45ms var(--ease-out) backwards; }
+  .contact-channel-line { transition: transform 180ms var(--ease-out); }
+  .contact-channel:active { transform: scale(0.99); }
+  @media (hover: hover) and (pointer: fine) {
+    .contact-channel:hover { transform: translateY(-3px); }
+    .contact-channel:hover .contact-channel-line { transform: scaleX(1.35); }
+  }
+}

@@ -47,7 +47,7 @@ export function HomePage() {
             <Link href="#projects" className="button button-primary">
               View my work <DirectionIcon direction="down" />
             </Link>
-            <Link href="#contact" className="button">Contact me</Link>
+            <Link href="/contact/" className="button">Contact me</Link>
           </div>
         </div>
 

@@ -12,6 +12,7 @@ const links = [
   { href: '/about/#tools', label: 'Skills' },
   { href: projectsPath, label: 'Projects' },
   { href: '/certifications/', label: 'Certifications' },
+  { href: '/contact/', label: 'Contact' },
 ]
 
 function subscribeToHash(onChange: () => void) {

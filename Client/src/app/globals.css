@@ -273,7 +273,7 @@
   .site-wordmark > span { transition: opacity 160ms var(--ease-out); }
 }
 
-@media (max-width: 46rem) {
+@media (max-width: 64rem) {
   :root { --header-height: calc(6.375rem + var(--header-offset)); }
   .site-header-inner {
     align-items: flex-start;
@@ -284,7 +284,7 @@
   .site-wordmark { padding-inline: 0.4rem; }
   .site-nav-links {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.2fr) minmax(0, 1.8fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.2fr) minmax(0, 1.8fr) minmax(0, 1fr);
     width: 100%;
     gap: 0.125rem;
   }
@@ -295,6 +295,11 @@
     font-size: clamp(0.76rem, 3.5vw, 0.95rem);
     white-space: nowrap;
   }
+}
+
+@media (max-width: 46rem) {
+  .site-nav-links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .site-nav-links a { font-size: 0.95rem; }
 }
 
 .section-layout {
