@@ -17,6 +17,19 @@ Both hosts serve the contents of `Client/out/`.
 
 On the Pi, check out this repository at `/home/k1taru/srv/IAM-K1taru`,
 install Node.js 26 with `nvm install 26` as `k1taru`, and build from `Client/`.
+The checkout path and `iam-k1taru` service, release, and token names are existing
+Pi deployment identifiers. They can stay as they are after the GitHub repository
+is renamed to `K1taru/Portfolio`. In the Pi checkout, update `origin` if needed,
+keeping the same HTTPS or SSH authentication method:
+
+```sh
+git remote set-url origin https://github.com/K1taru/Portfolio.git
+# For an SSH checkout, use git@github.com:K1taru/Portfolio.git instead.
+```
+
+If the GitHub read token is restricted to selected repositories, grant it access
+to `Portfolio` with **Actions: Read-only** permission. Confirm that the Pi can
+still fetch `origin main` without prompting before relying on the next deploy poll.
 
 Serve `Client/out/` through the local static server in `scripts/serve.mjs`.
 Set `PORT` in the repository-root `.env` to the local port already configured
